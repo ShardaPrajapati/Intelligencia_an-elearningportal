@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligencia - Premium E-Learning Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper for Carousel -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           ROOT VARIABLES & VIBRANT COLOR PALETTE
+           ============================================ */
+        :root {
+            --primary-dark: #0A0E27;
+            --primary-light: #1a1f3a;
+            --accent-pink: #FF006E;
+            --accent-cyan: #00D9FF;
+            --accent-purple: #A000FF;
+            --accent-lime: #39FF14;
+            --accent-coral: #FF5733;
+            --accent-blue: #00BFFF;
+            --success: #00FF88;
+            --warning: #FFD700;
+            --danger: #FF4757;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-600: #4B5563;
+            --text-primary: #0A0E27;
+            --text-secondary: #6B7280;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --glow-pink: 0 0 20px rgba(255, 0, 110, 0.5);
+            --glow-cyan: 0 0 20px rgba(0, 217, 255, 0.5);
+            --glow-purple: 0 0 20px rgba(160, 0, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a0033 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(160, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 217, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+            animation: bgShift 8s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(10px, 10px); }
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* ============================================
+           INTERACTIVE NAVBAR WITH GLOW
+           ============================================ */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary-light) 50%, var(--primary-dark) 100%);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.2), 0 0 60px rgba(160, 0, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 0, 110, 0.3);
+            animation: navGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes navGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 0, 110, 0.2), 0 0 60px rgba(160, 0, 255, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(0, 217, 255, 0.3), 0 0 80px rgba(255, 0, 110, 0.2); }
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+            animation: brandPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes brandPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 0;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-cyan) !important;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+        }
+
+        .navbar-toggler {
+            border: 2px solid var(--accent-pink);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255, 0, 110, 0.5);
+            border-color: var(--accent-cyan);
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50px;
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--white);
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            background: rgba(0, 217, 255, 0.15);
+            box-shadow: 0 0 0 0.25rem rgba(0, 217, 255, 0.3), 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-icon:hover {
+            transform: translateY(-50%) scale(1.2) rotate(20deg);
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.8);
+        }
+
+        .ai-search-icons {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .ai-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 0, 110, 0.2);
+            border: 2px solid var(--accent-pink);
+            border-radius: 50%;
+            color: var(--accent-pink);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.5) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        .ai-icon:hover {
+            background: var(--accent-pink);
+            color: var(--white);
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 0 25px rgba(255, 0, 110, 0.7);
+            border-color: var(--accent-cyan);
+        }
+
+        .ai-icon:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .navbar-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-link {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .icon-link:hover {
+            color: var(--accent-cyan);
+            transform: translateY(-4px) scale(1.15);
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.8);
+        }
+
+        .course-count {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-coral));
+            color: var(--white);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.6);
+            animation: countPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ============================================
+           HERO CAROUSEL SECTION WITH ANIMATIONS
+           ============================================ */
+        .hero-section {
+            position: relative;
+            height: 650px;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .swiper {
+            height: 100%;
+        }
+
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a0033 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swiper-slide::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 20%;
+            right: -100px;
+            animation: floatBubble1 6s ease-in-out infinite;
+        }
+
+        .swiper-slide::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(160, 0, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: floatBubble2 8s ease-in-out infinite;
+        }
+
+        @keyframes floatBubble1 {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-40px) scale(1.1); }
+        }
+
+        @keyframes floatBubble2 {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(40px) scale(0.9); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            color: var(--white);
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: rgba(0, 217, 255, 0.15);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: badgePulse 2s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { 
+                transform: translateY(0);
+                box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+            }
+            50% { 
+                transform: translateY(-5px);
+                box-shadow: 0 0 25px rgba(0, 217, 255, 0.6);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink), var(--accent-purple), var(--accent-lime));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGradient 3s ease infinite, slideUp 0.8s ease;
+            line-height: 1.1;
+        }
+
+        @keyframes titleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            animation: slideUp 0.8s ease 0.2s both;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .swiper-pagination {
+            bottom: 30px !important;
+        }
+
+        .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.4) !important;
+            opacity: 1 !important;
+            transition: all 0.3s ease;
+            width: 12px !important;
+            height: 12px !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink)) !important;
+            width: 35px !important;
+            border-radius: 10px !important;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.6), 0 0 30px rgba(255, 0, 110, 0.4) !important;
+        }
+
+        /* ============================================
+           INTERACTIVE BUTTONS WITH RIPPLE
+           ============================================ */
+        .btn {
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-coral));
+            color: var(--white);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.7), 0 0 50px rgba(255, 87, 51, 0.5);
+            color: var(--white);
+        }
+
+        .btn-outline-light {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--accent-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            color: var(--white);
+            box-shadow: 0 0 20px rgba(160, 0, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(160, 0, 255, 0.6), 0 0 50px rgba(0, 191, 255, 0.4);
+        }
+
+        /* ============================================
+           CATEGORIES SECTION
+           ============================================ */
+        .categories-section {
+            padding: 5rem 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGradient 3s ease infinite;
+        }
+
+        .section-title p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(160, 0, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-15px) scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.3), 0 0 40px rgba(255, 0, 110, 0.2);
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(160, 0, 255, 0.15));
+            color: var(--accent-cyan);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-card:hover .category-icon {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: var(--white);
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
+        }
+
+        .category-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-card:hover .category-name {
+            color: var(--accent-pink);
+        }
+
+        .category-count {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           FEATURED PRODUCTS SECTION
+           ============================================ */
+        .featured-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a0033 100%);
+            position: relative;
+        }
+
+        .featured-section .section-title h2,
+        .featured-section .section-title p {
+            color: var(--white);
+        }
+
+        .featured-section .section-title h2 {
+            background: linear-gradient(135deg, var(--accent-lime), var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .featured-section .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid transparent;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan), var(--accent-purple));
+            z-index: 10;
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(255, 0, 110, 0.3), 0 0 50px rgba(0, 217, 255, 0.2);
+            border-color: var(--accent-cyan);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(160, 0, 255, 0.1));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.7rem 1.2rem;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-coral));
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+            animation: badgeFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .product-badge.new {
+            background: linear-gradient(135deg, var(--accent-lime), var(--success));
+        }
+
+        .product-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            color: var(--accent-cyan);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            min-height: 2.6rem;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-stars {
+            color: var(--warning);
+            font-size: 1rem;
+        }
+
+        .rating-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--gray-200);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-original-price {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .product-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            background: var(--gray-100);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .product-btn:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .product-btn:hover {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: var(--white);
+            transform: scale(1.15) rotate(15deg);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.5);
+        }
+
+        .product-btn.wishlist.active {
+            background: linear-gradient(135deg, var(--danger), var(--accent-coral));
+            color: var(--white);
+            border-color: var(--danger);
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+        }
+
+        /* ============================================
+           OFFERS SECTION
+           ============================================ */
+        .offers-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--white) 0%, rgba(0, 217, 255, 0.05) 100%);
+            color: var(--text-primary);
+        }
+
+        .offers-section .section-title h2 {
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-pink), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(160, 0, 255, 0.1));
+            border: 3px solid var(--accent-cyan);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .offer-card:hover::before {
+            left: 100%;
+        }
+
+        .offer-card:hover {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(255, 0, 110, 0.15));
+            border-color: var(--accent-pink);
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.3), 0 0 40px rgba(255, 0, 110, 0.2);
+        }
+
+        .offer-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+
+        .offer-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .offer-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .offer-button {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: var(--white);
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .offer-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.6);
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a0033 100%);
+        }
+
+        .testimonials-section .section-title h2,
+        .testimonials-section .section-title p {
+            color: var(--white);
+        }
+
+        .testimonials-section .section-title h2 {
+            background: linear-gradient(135deg, var(--accent-lime), var(--accent-pink), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--accent-cyan);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '❝';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem;
+            color: rgba(255, 0, 110, 0.1);
+            font-weight: 700;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 217, 255, 0.3), 0 0 40px rgba(255, 0, 110, 0.1);
+            border-left-color: var(--accent-pink);
+        }
+
+        .testimonial-rating {
+            color: var(--warning);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .author-role {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .faq-section .section-title h2 {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 3px solid var(--gray-300);
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .faq-question {
+            padding: 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.02), rgba(160, 0, 255, 0.02));
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .faq-item.active .faq-question {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(0, 217, 255, 0.1));
+            color: var(--accent-pink);
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(160, 0, 255, 0.1));
+            color: var(--accent-cyan);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--accent-cyan);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding: 2rem;
+        }
+
+        .faq-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* ============================================
+           NEWSLETTER SECTION
+           ============================================ */
+        .newsletter-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a0033 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(160, 0, 255, 0.2) 0%, transparent 70%);
+            animation: floatBg 8s ease-in-out infinite;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .newsletter-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-lime), var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-form {
+            max-width: 550px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1.1rem 1.5rem;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50px;
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--white);
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            min-width: 250px;
+            font-weight: 500;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            background: rgba(0, 217, 255, 0.15);
+            box-shadow: 0 0 0 0.25rem rgba(0, 217, 255, 0.3), 0 0 25px rgba(255, 0, 110, 0.3);
+        }
+
+        .newsletter-button {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-coral));
+            color: var(--white);
+            padding: 1.1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+        }
+
+        .newsletter-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.7), 0 0 50px rgba(255, 87, 51, 0.5);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 0 1.5rem;
+            border-top: 2px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-cyan);
+            padding-left: 0.75rem;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(0, 217, 255, 0.15);
+            border: 2px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            border-color: var(--accent-pink);
+            color: var(--white);
+            transform: translateY(-5px) scale(1.15);
+            box-shadow: 0 0 25px rgba(255, 0, 110, 0.6);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ============================================
+           MY COURSES MODAL
+           ============================================ */
+        .modal-content {
+            border: 3px solid var(--accent-cyan);
+            border-radius: 25px;
+            background: var(--white);
+            box-shadow: 0 0 50px rgba(0, 217, 255, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: var(--white);
+            border: none;
+            border-radius: 22px 22px 0 0;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .form-control {
+            border: 2px solid var(--gray-300);
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 0.25rem rgba(255, 0, 110, 0.25);
+        }
+
+        /* ============================================
+           MY COURSES SIDEBAR
+           ============================================ */
+        .courses-sidebar {
+            position: fixed;
+            right: -450px;
+            top: 0;
+            width: 450px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--white) 0%, rgba(0, 217, 255, 0.05) 100%);
+            box-shadow: -15px 0 50px rgba(0, 0, 0, 0.2);
+            transition: right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .courses-sidebar.active {
+            right: 0;
+        }
+
+        .courses-header {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: var(--white);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .courses-header h5 {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-item {
+            padding: 1.5rem;
+            border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+            display: flex;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-item:hover {
+            background: rgba(0, 217, 255, 0.1);
+            border-left: 4px solid var(--accent-cyan);
+            padding-left: 1.7rem;
+        }
+
+        .course-item-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .course-item-content {
+            flex: 1;
+        }
+
+        .course-item-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .course-progress {
+            background: var(--gray-300);
+            height: 6px;
+            border-radius: 3px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+
+        .course-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            transition: width 0.3s ease;
+        }
+
+        .course-progress-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .course-btn-continue {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-btn-continue:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+        }
+
+        .courses-summary {
+            padding: 2rem;
+            border-top: 2px solid var(--gray-300);
+            margin-top: auto;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(255, 0, 110, 0.05));
+        }
+
+        .courses-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .stat-box h4 {
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-box p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .courses-empty {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS WITH ANIMATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: var(--white);
+            padding: 1.25rem 1.75rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: toastSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-width: 340px;
+            border-left: 5px solid var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .toast.success {
+            border-left-color: var(--success);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+            box-shadow: 0 20px 40px rgba(255, 71, 87, 0.2);
+        }
+
+        .toast.info {
+            border-left-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            margin-left: auto;
+        }
+
+        .toast-close:hover {
+            color: var(--text-primary);
+            transform: scale(1.2);
+        }
+
+        /* ============================================
+           OVERLAY & SCROLL ANIMATIONS
+           ============================================ */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1500;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-section {
+                height: 500px;
+            }
+
+            .search-container {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .navbar-icons {
+                gap: 1rem;
+            }
+
+            .icon-link {
+                font-size: 1.3rem;
+            }
+
+            .courses-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .courses-sidebar.active {
+                right: 0;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                min-width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .toast-container {
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .toast {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                gap: 0.75rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .category-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .product-card {
+                border-radius: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#"><i class="bi bi-lightning-charge-fill"></i> Intelligencia</a>
+            
+            <div class="d-flex order-lg-last align-items-center gap-3">
+                <div class="search-container d-none d-lg-block">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search courses...">
+                </div>
+                
+                <div class="ai-search-icons">
+                    <div class="ai-icon" title="Search with Camera" onclick="showToast('📸 Camera search activated', 'info')">
+                        <i class="bi bi-camera-fill"></i>
+                    </div>
+                    <div class="ai-icon" title="Search with Voice" onclick="showToast('🎤 Listening... Speak your query', 'info')">
+                        <i class="bi bi-mic-fill"></i>
+                    </div>
+                </div>
+
+                <div class="navbar-icons">
+                    <a href="#" class="icon-link" onclick="toggleCourses(); return false;">
+                        <i class="bi bi-book-fill"></i>
+                        <span class="course-count" id="courseCount">0</span>
+                    </a>
+                    <a href="#" class="icon-link" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#featured">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#offers">Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO CAROUSEL -->
+    <section class="hero-section" id="hero">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="hero-content">
+                        <div class="hero-badge">🚀 AI-Powered Learning</div>
+                        <h1 class="hero-title">Master Tomorrow's Skills</h1>
+                        <p class="hero-subtitle">Learn from industry leaders and transform your career</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="showToast('✨ Exploring amazing courses', 'info')">Start Learning Now</button>
+                            <button class="btn btn-outline-light">View Courses</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="hero-content">
+                        <div class="hero-badge">💡 Next Generation Learning</div>
+                        <h1 class="hero-title">Unlock Your Potential</h1>
+                        <p class="hero-subtitle">1000+ expert-led courses waiting for you</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="showToast('🎓 Premium courses loaded', 'info')">Get Premium Access</button>
+                            <button class="btn btn-outline-light">View Pricing</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="hero-content">
+                        <div class="hero-badge">🏆 Certified Programs</div>
+                        <h1 class="hero-title">Advance Your Career</h1>
+                        <p class="hero-subtitle">Earn recognized certifications globally</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="showToast('🎯 Certification paths available', 'info')">Explore Programs</button>
+                            <button class="btn btn-outline-light">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>🎯 Popular Categories</h2>
+                <p>Choose your learning path from amazing courses</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card" onclick="showToast('🤖 Exploring AI & Machine Learning', 'info')">
+                        <div class="category-icon">
+                            <i class="bi bi-cpu"></i>
+                        </div>
+                        <h3 class="category-name">AI & ML</h3>
+                        <p class="category-count">245 Premium Courses</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card" onclick="showToast('💻 Exploring Web Development', 'info')">
+                        <div class="category-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h3 class="category-name">Web Dev</h3>
+                        <p class="category-count">380 Premium Courses</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card" onclick="showToast('📈 Exploring Data Science', 'info')">
+                        <div class="category-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h3 class="category-name">Data Science</h3>
+                        <p class="category-count">195 Premium Courses</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card" onclick="showToast('📱 Exploring Mobile Development', 'info')">
+                        <div class="category-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h3 class="category-name">Mobile Dev</h3>
+                        <p class="category-count">210 Premium Courses</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card" onclick="showToast('☁️ Exploring Cloud Computing', 'info')">
+                        <div class="category-icon">
+                            <i class="bi bi-cloud"></i>
+                        </div>
+                        <h3 class="category-name">Cloud Tech</h3>
+                        <p class="category-count">165 Premium Courses</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="category-card" onclick="showToast('🔒 Exploring Cybersecurity', 'info')">
+                        <div class="category-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h3 class="category-name">Cybersecurity</h3>
+                        <p class="category-count">128 Premium Courses</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED COURSES SECTION -->
+    <section class="featured-section" id="featured">
+        <div class="container">
+            <div class="section-title">
+                <h2>⭐ Featured Courses</h2>
+                <p>Best-selling courses this week - Don't miss out!</p>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Courses will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFERS SECTION -->
+    <section class="offers-section" id="offers">
+        <div class="container">
+            <div class="section-title">
+                <h2>🎁 Special Offers</h2>
+                <p>Limited time deals on premium courses</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="offer-card">
+                        <div class="offer-icon">🎊</div>
+                        <h3 class="offer-title">Summer Mega Sale</h3>
+                        <p class="offer-description">Get up to 70% off on all premium courses!</p>
+                        <button class="offer-button" onclick="showToast('🛍️ Summer sale activated!', 'success')">Shop Now</button>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="offer-card">
+                        <div class="offer-icon">⭐</div>
+                        <h3 class="offer-title">Bundle & Save</h3>
+                        <p class="offer-description">3 courses for the price of 1 - Unbeatable value!</p>
+                        <button class="offer-button" onclick="showToast('📦 Bundle offers ready!', 'success')">Get Bundle</button>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="offer-card">
+                        <div class="offer-icon">🏅</div>
+                        <h3 class="offer-title">Certification Path</h3>
+                        <p class="offer-description">Earn globally recognized certificates</p>
+                        <button class="offer-button" onclick="showToast('🎓 Certification programs loaded!', 'success')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>❤️ What Students Say</h2>
+                <p>Join thousands of satisfied learners worldwide</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"The best investment I've made. Instructors are incredibly knowledgeable and the community support is amazing!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SA</div>
+                            <div class="author-info">
+                                <h4>Sarah Anderson</h4>
+                                <p class="author-role">Data Scientist @ Google</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Intelligencia helped me land my dream job! The curriculum is exactly what the industry needs. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JK</div>
+                            <div class="author-info">
+                                <h4>James Kumar</h4>
+                                <p class="author-role">Full Stack Dev @ Meta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Exceptional quality! Real-world projects and amazing mentorship. Worth every penny and then some!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">EC</div>
+                            <div class="author-info">
+                                <h4>Emma Chen</h4>
+                                <p class="author-role">AI Engineer @ OpenAI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>❓ Frequently Asked Questions</h2>
+                <p>Find answers to your questions</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>How do I get started with Intelligencia?</span>
+                        <i class="bi bi-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="faq-text">Sign up in seconds, explore our amazing course catalog, and enroll instantly! You'll get immediate access to all course materials, lifetime updates, and our vibrant learning community.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <i class="bi bi-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="faq-text">We accept all major credit cards, debit cards, PayPal, Google Pay, Apple Pay, and bank transfers. All transactions are secured with industry-leading encryption.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Can I get a refund if I'm not satisfied?</span>
+                        <i class="bi bi-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="faq-text">Absolutely! We offer a 30-day money-back guarantee. If you're not completely satisfied, we'll refund 100% - no questions asked, no hassles!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>How long do I have access to the courses?</span>
+                        <i class="bi bi-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="faq-text">Forever! Once you enroll, you have lifetime access to the course materials. Learn at your own pace, revisit lessons anytime, and get all future updates free!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Are the certificates recognized by employers?</span>
+                        <i class="bi bi-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="faq-text">Yes! Our certificates are recognized by 500+ companies worldwide including Google, Microsoft, Amazon, and more. Many of our graduates have successfully used them to advance their careers!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2 class="newsletter-title">✉️ Stay in the Loop</h2>
+            <p class="newsletter-subtitle">Get exclusive deals, new courses, and learning tips directly to your inbox</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-button">Subscribe Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌟 Intelligencia</h3>
+                    <p style="color: rgba(255, 255, 255, 0.75); margin-bottom: 1.5rem; font-weight: 500;">Empowering millions of learners with premium AI-powered education globally.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon" title="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>🚀 Explore</h3>
+                    <a href="#categories" class="footer-link">All Categories</a>
+                    <a href="#featured" class="footer-link">Featured Courses</a>
+                    <a href="#" class="footer-link">Pricing Plans</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Resources</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>💬 Support</h3>
+                    <a href="#" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Contact Us</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Community</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>📚 Learning</h3>
+                    <a href="#" class="footer-link">How It Works</a>
+                    <a href="#" class="footer-link">Career Paths</a>
+                    <a href="#" class="footer-link">Certifications</a>
+                    <a href="#" class="footer-link">Top Instructors</a>
+                    <a href="#" class="footer-link">Testimonials</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Intelligencia. All rights reserved. | Built with ❤️ for learners worldwide | Version 2.0 - Ultra Vibrant Edition</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIN/REGISTER MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🚀 Join Intelligencia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button">Login</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">Register</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Login Tab -->
+                        <div class="tab-pane fade show active" id="login" role="tabpanel">
+                            <form onsubmit="handleLogin(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Login to Intelligencia</button>
+                            </form>
+                        </div>
+
+                        <!-- Register Tab -->
+                        <div class="tab-pane fade" id="register" role="tabpanel">
+                            <form onsubmit="handleRegister(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" required>
+                                    <label class="form-check-label">I agree to the Terms of Service</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY COURSES SIDEBAR -->
+    <div class="courses-sidebar" id="coursesSidebar">
+        <div class="courses-header">
+            <h5>📚 My Courses</h5>
+            <button class="btn-close btn-close-white" onclick="toggleCourses()"></button>
+        </div>
+        <div id="courseItems" style="flex: 1; overflow-y: auto;">
+            <div class="courses-empty">
+                <i class="bi bi-book" style="font-size: 3.5rem; color: rgba(0, 217, 255, 0.3); margin-bottom: 1rem; display: block;"></i>
+                <p>No enrolled courses yet</p>
+                <small style="color: rgba(0, 0, 0, 0.5); display: block; margin-top: 0.5rem;">Explore our amazing courses below!</small>
+            </div>
+        </div>
+        <div class="courses-summary">
+            <div class="courses-stats">
+                <div class="stat-box">
+                    <h4 id="enrolledCount">0</h4>
+                    <p>Enrolled</p>
+                </div>
+                <div class="stat-box">
+                    <h4 id="completedCount">0</h4>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <button class="btn btn-primary w-100" onclick="showToast('🎓 Explore more amazing courses!', 'info')">Explore Courses</button>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Swiper JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+
+    <script>
+        // ============================================
+        // DATA & STATE MANAGEMENT
+        // ============================================
+        const courses = [
+            {
+                id: 1,
+                title: 'Advanced Machine Learning Masterclass',
+                category: 'AI & ML',
+                price: 99.99,
+                originalPrice: 199.99,
+                image: '🤖',
+                rating: 4.9,
+                reviews: 1250,
+                badge: 'Best Seller',
+                badgeType: 'danger',
+                enrolled: false,
+                progress: 0
+            },
+            {
+                id: 2,
+                title: 'Complete Web Development Bootcamp',
+                category: 'Web Dev',
+                price: 79.99,
+                originalPrice: 149.99,
+                image: '💻',
+                rating: 4.8,
+                reviews: 2340,
+                badge: 'Hot Deal',
+                badgeType: 'warning',
+                enrolled: false,
+                progress: 0
+            },
+            {
+                id: 3,
+                title: 'Data Science Professional Certificate',
+                category: 'Data Science',
+                price: 89.99,
+                originalPrice: 179.99,
+                image: '📊',
+                rating: 4.7,
+                reviews: 1890,
+                badge: 'New',
+                badgeType: 'success',
+                enrolled: false,
+                progress: 0
+            },
+            {
+                id: 4,
+                title: 'Mobile App Development with React Native',
+                category: 'Mobile Dev',
+                price: 84.99,
+                originalPrice: 159.99,
+                image: '📱',
+                rating: 4.9,
+                reviews: 1450,
+                badge: 'Trending',
+                badgeType: 'danger',
+                enrolled: false,
+                progress: 0
+            },
+            {
+                id: 5,
+                title: 'Cloud Computing with AWS & Azure',
+                category: 'Cloud',
+                price: 94.99,
+                originalPrice: 189.99,
+                image: '☁️',
+                rating: 4.8,
+                reviews: 980,
+                badge: 'Top Rated',
+                badgeType: 'success',
+                enrolled: false,
+                progress: 0
+            },
+            {
+                id: 6,
+                title: 'Cybersecurity Fundamentals & Ethical Hacking',
+                category: 'Security',
+                price: 104.99,
+                originalPrice: 209.99,
+                image: '🔐',
+                rating: 4.9,
+                reviews: 756,
+                badge: 'Premium',
+                badgeType: 'danger',
+                enrolled: false,
+                progress: 0
+            }
+        ];
+
+        let enrolledCourses = [];
+
+        // ============================================
+        // SWIPER INITIALIZATION
+        // ============================================
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+
+        // ============================================
+        // COURSE RENDERING
+        // ============================================
+        function renderCourses() {
+            const coursesGrid = document.getElementById('productsGrid');
+            coursesGrid.innerHTML = courses.map(course => `
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        ${course.image}
+                        <span class="product-badge ${course.badgeType}">${course.badge}</span>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">${course.category}</span>
+                        <h3 class="product-title">${course.title}</h3>
+                        <p class="product-description">Expert-led course with hands-on projects and lifetime access</p>
+                        <div class="product-rating">
+                            <span class="rating-stars">⭐ ${course.rating}</span>
+                            <span class="rating-count">(${course.reviews})</span>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price">$${course.price}</div>
+                                <div class="product-original-price">$${course.originalPrice}</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="product-btn" onclick="enrollCourse(${course.id})" title="Enroll Now" style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: white; border-color: var(--accent-pink);">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================
+        // ENROLLMENT FUNCTIONS
+        // ============================================
+        function enrollCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            const alreadyEnrolled = enrolledCourses.find(c => c.id === courseId);
+
+            if (alreadyEnrolled) {
+                showToast(`You're already enrolled in "${course.title}"!`, 'info');
+                return;
+            }
+
+            const enrolledCourse = { 
+                ...course, 
+                enrolled: true, 
+                progress: Math.floor(Math.random() * 40) + 10 // Random progress 10-50%
+            };
+            enrolledCourses.push(enrolledCourse);
+            updateMyCourses();
+            showToast(`🎉 Welcome to "${course.title}"! Learning journey starts now!`, 'success');
+        }
+
+        function updateMyCourses() {
+            const courseCount = document.getElementById('courseCount');
+            const courseItemsDiv = document.getElementById('courseItems');
+            const enrolledCount = document.getElementById('enrolledCount');
+            const completedCount = document.getElementById('completedCount');
+
+            courseCount.textContent = enrolledCourses.length;
+            enrolledCount.textContent = enrolledCourses.length;
+            completedCount.textContent = enrolledCourses.filter(c => c.progress >= 100).length;
+
+            if (enrolledCourses.length === 0) {
+                courseItemsDiv.innerHTML = `
+                    <div class="courses-empty">
+                        <i class="bi bi-book" style="font-size: 3.5rem; color: rgba(0, 217, 255, 0.3); margin-bottom: 1rem; display: block;"></i>
+                        <p>No enrolled courses yet</p>
+                        <small style="color: rgba(0, 0, 0, 0.5); display: block; margin-top: 0.5rem;">Explore our amazing courses below!</small>
+                    </div>
+                `;
+            } else {
+                courseItemsDiv.innerHTML = enrolledCourses.map(course => `
+                    <div class="course-item">
+                        <div class="course-item-image">${course.image}</div>
+                        <div class="course-item-content">
+                            <div class="course-item-name">${course.title.substring(0, 30)}...</div>
+                            <div class="course-progress">
+                                <div class="course-progress-bar" style="width: ${course.progress}%"></div>
+                            </div>
+                            <div class="course-progress-text">${course.progress}% Complete</div>
+                            <button class="course-btn-continue" onclick="showToast('▶️ Resuming your learning...', 'info')">Continue</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCourses() {
+            const coursesSidebar = document.getElementById('coursesSidebar');
+            const overlay = document.getElementById('overlay');
+            coursesSidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toastId = 'toast-' + Date.now();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.id = toastId;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    ${type === 'success' ? '<i class="bi bi-check-circle-fill" style="font-size: 1.3rem; color: var(--success);"></i>' : ''}
+                    ${type === 'error' ? '<i class="bi bi-exclamation-circle-fill" style="font-size: 1.3rem; color: var(--danger);"></i>' : ''}
+                    ${type === 'info' ? '<i class="bi bi-info-circle-fill" style="font-size: 1.3rem; color: var(--accent-cyan);"></i>' : ''}
+                    ${message}
+                </div>
+                <button class="toast-close" onclick="document.getElementById('${toastId}').remove()">✕</button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                if (document.getElementById(toastId)) {
+                    toast.remove();
+                }
+            }, 4000);
+        }
+
+        // ============================================
+        // FAQ ACCORDION
+        // ============================================
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // ============================================
+        // FORM HANDLERS
+        // ============================================
+        function handleLogin(e) {
+            e.preventDefault();
+            showToast('🎉 Welcome back! You are now logged in!', 'success');
+            setTimeout(() => {
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            }, 500);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showToast('🚀 Account created successfully! Welcome to Intelligencia!', 'success');
+            setTimeout(() => {
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            }, 500);
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            showToast(`✉️ Thanks for subscribing! Check your inbox at ${email}`, 'success');
+            e.target.reset();
+        }
+
+        // ============================================
+        // CLOSE ALL PANELS
+        // ============================================
+        function closeAllPanels() {
+            document.getElementById('coursesSidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // ============================================
+        // SCROLL ANIMATIONS
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCourses();
+            updateMyCourses();
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchInput')?.addEventListener('keyup', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 2) {
+                showToast(`🔍 Searching for "${query}"...`, 'info');
+            }
+        });
+    </script>
+</body>
+</html>
